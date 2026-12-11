@@ -1,0 +1,31 @@
+﻿---
+import { site } from "../data/site";
+---
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Cómo puedo ayudarte</h2>
+      <p>Soluciones concretas para lanzar, mejorar y escalar tu presencia digital.</p>
+    </div>
+    <div class="grid-3">
+      {site.services.map((service) => (
+        <article class="card service-card">
+          <div class="service-icon" aria-hidden="true">{service.icon}</div>
+          <h3>{service.title}</h3>
+          <p class="muted">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-card { height: 100%; }
+  .service-icon {
+    width: 48px; height: 48px; display: grid; place-items: center;
+    border-radius: 12px; background: color-mix(in srgb, var(--primary) 12%, transparent);
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .service-card p { margin: 0; }
+</style>

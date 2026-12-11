@@ -1,0 +1,90 @@
+﻿---
+import { site } from "../data/site";
+---
+<section class="hero section" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{site.location}</p>
+      <p class="badge hero-badge">Disponible para nuevos proyectos</p>
+      <h1>Hola, soy <span class="accent">{site.name}</span>.<br />{site.role}.</h1>
+      <p class="lead">{site.tagline}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={site.ctaPrimary.href}>{site.ctaPrimary.label}</a>
+        <a class="btn btn-ghost" href={site.ctaSecondary.href}>{site.ctaSecondary.label}</a>
+      </div>
+      <div class="hero-meta">
+        <a class="meta-link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="dot" aria-hidden="true"></span>
+        <a class="meta-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="dot" aria-hidden="true"></span>
+        <a class="meta-link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="code-card" aria-label="Ejemplo de código decorativo">
+        <div class="code-card-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-title">proyecto.ts</span>
+        </div>
+        <pre class="code-body"><code><span class="k">const</span> <span class="n">developer</span> = {"{"}
+  <span class="p">nombre</span>: <span class="s">"{site.name}"</span>,
+  <span class="p">enfoque</span>: <span class="s">"producto + calidad"</span>,
+  <span class="p">stack</span>: [<span class="s">"Web"</span>, <span class="s">"APIs"</span>, <span class="s">"UI"</span>],
+  <span class="p">disponible</span>: <span class="b">true</span>
+{"}"};
+
+<span class="k">export</span> <span class="k">function</span> <span class="f">construir</span>(<span class="n">idea</span>) {"{"}
+  <span class="k">return</span> <span class="s">`Listo para lanzar: ${"{"}idea{"}"}`</span>;
+{"}"}</code></pre>
+      </div>
+      <div class="stats">
+        {site.stats.map((stat) => (
+          <div class="stat">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 5.5rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+  .hero-badge { margin-bottom: 1.25rem; }
+  .accent { color: var(--primary); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 1.25rem 0 1.75rem; }
+  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .hero-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+  .meta-link:hover { color: var(--primary); }
+  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: 0.6; }
+  .code-card {
+    background: #1a1f2b; color: #e7ecf4; border-radius: 16px;
+    border: 1px solid #2a3142; box-shadow: var(--shadow); overflow: hidden;
+  }
+  :global(html[data-theme="light"]) .code-card { background: #1e2432; }
+  .code-card-bar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.8rem 1rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid #2a3142;
+    font-size: 0.8rem; color: #a7b0c0;
+  }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a4257; }
+  .dots i:nth-child(1) { background: #ff6b6b; }
+  .dots i:nth-child(2) { background: #ffd166; }
+  .dots i:nth-child(3) { background: #6bdba7; }
+  .code-body { margin: 0; padding: 1.25rem; overflow-x: auto; font-family: "Cascadia Code", "Fira Code", Consolas, monospace; font-size: 0.88rem; line-height: 1.75; }
+  .k { color: #c792ea; }
+  .n { color: #e7ecf4; }
+  .p { color: #82aaff; }
+  .s { color: #c3e88d; }
+  .b { color: #ff9e64; }
+  .f { color: #7dcfff; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .stat { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-alt); }
+  .stat-value { display: block; font-size: 1.4rem; font-weight: 800; color: var(--text); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 2rem; } .hero { padding-top: 3.5rem; } }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+</style>

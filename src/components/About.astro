@@ -1,0 +1,38 @@
+﻿---
+import { site } from "../data/site";
+---
+<section class="section section-alt" id="sobre-mi">
+  <div class="container about-grid">
+    <div>
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Más que código, soluciones</h2>
+      <p class="about-text">{site.about}</p>
+      <p class="about-text muted">
+        Trabajo con comunicación clara, entregas ordenadas y foco en lo que realmente mueve la aguja:
+        que tu producto se vea bien, funcione rápido y sea fácil de mantener.
+      </p>
+      <a class="btn btn-ghost about-cta" href={`mailto:${site.email}`}>Pedir presupuesto</a>
+    </div>
+    <div class="card skills-card">
+      <h3>Tecnologías y herramientas</h3>
+      <p class="muted skills-lead">Las herramientas que uso para dar vida a las ideas.</p>
+      <ul class="skills" aria-label="Habilidades">
+        {site.skills.map((skill) => <li>{skill}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: start; }
+  .about-text { font-size: 1.05rem; max-width: 640px; }
+  .about-cta { margin-top: 0.5rem; }
+  .skills-card h3 { margin-bottom: 0.35rem; }
+  .skills-lead { margin-bottom: 1.25rem; font-size: 0.95rem; }
+  .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skills li {
+    padding: 0.5rem 0.85rem; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 0.88rem; font-weight: 600; color: var(--text);
+  }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+</style>
